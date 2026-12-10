@@ -19,12 +19,12 @@ can generate and load an R package.
 
 The three layers have different jobs:
 
-| Layer                                                                      | Input                                          | Output                       | Best use                             |
-|:---------------------------------------------------------------------------|:-----------------------------------------------|:-----------------------------|:-------------------------------------|
-| [`dyncall()`](https://hongyuanjia.github.io/rdyncall/reference/dyncall.md) | a function pointer and one call signature      | one foreign call             | probes and one-off calls             |
-| [`dynbind()`](https://hongyuanjia.github.io/rdyncall/reference/dynbind.md) | library candidates and hand-written signatures | R wrappers in an environment | small, explicit bindings             |
-| [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md) | a DCF `.dynport` file                          | a generated R package        | repeatable bindings from metadata    |
-| [porter](https://github.com/hongyuanjia/porter)                            | C headers                                      | a `.dynport` file            | generating metadata outside rdyncall |
+| Layer | Input | Output | Best use |
+|:---|:---|:---|:---|
+| [`dyncall()`](https://hongyuanjia.github.io/rdyncall/reference/dyncall.md) | a function pointer and one call signature | one foreign call | probes and one-off calls |
+| [`dynbind()`](https://hongyuanjia.github.io/rdyncall/reference/dynbind.md) | library candidates and hand-written signatures | R wrappers in an environment | small, explicit bindings |
+| [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md) | a DCF `.dynport` file | a generated R package | repeatable bindings from metadata |
+| [porter](https://github.com/hongyuanjia/porter) | C headers | a `.dynport` file | generating metadata outside rdyncall |
 
 [porter](https://github.com/hongyuanjia/porter) is not required at run
 time by rdyncall. It is the tool used to generate DynPort files from
@@ -108,7 +108,7 @@ The default DynPort library is:
 
 ``` r
 dynport_lib()
-#> [1] "/home/runner/.cache/R/rdyncall/dynports/R-4.6.1"
+#> [1] "/home/runner/.cache/R/rdyncall/dynports/R-4.6.2"
 ```
 
 Generated package names use the option
@@ -167,6 +167,31 @@ sdl3 <- port_set(sdl3,
 
 port_write(sdl3, "inst/dynports/SDL3.dynport")
 ```
+
+## Loading into an environment with a caller-owned handle
+
+When a package or application has already opened a specific shared
+library with
+[`dynload()`](https://hongyuanjia.github.io/rdyncall/reference/dynload.md)
+or
+[`dynfind()`](https://hongyuanjia.github.io/rdyncall/reference/dynfind.md),
+[`dynport_load_into()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md)
+can populate a target environment directly from a `.dynport` file
+without generating a package or reopening the library:
+
+``` r
+lib <- dynload("/path/to/libexample.so", auto.unload = FALSE)
+api <- new.env(parent = emptyenv())
+dynport_load_into("example.dynport", envir = api, libhandle = lib)
+
+# Inspect the native call signature attached to a generated wrapper:
+attr(api$example_init, "signature")
+```
+
+Passing `libhandle` overrides the `Library` field for both `Function`
+and `FuncPtr` entries while leaving ownership with the caller: keep
+`lib` alive while calling the generated wrappers and unload it with
+`dynunload(lib)` when finished.
 
 ## When to choose each layer
 

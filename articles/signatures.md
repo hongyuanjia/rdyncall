@@ -60,17 +60,17 @@ is the return value. Functions with no arguments start with `)`, such as
 Start from the C prototype and classify each piece before writing the
 compact signature.
 
-| C pattern                                | rdyncall pattern                                                                        | What to check                                                                                                               |
-|:-----------------------------------------|:----------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------|
-| `double x`                               | `d`                                                                                     | scalar value, copied into C                                                                                                 |
-| `const char *s`                          | `Z`                                                                                     | nul-terminated input string                                                                                                 |
-| `char *buf`                              | `p`                                                                                     | output or mutable buffer, not an R string                                                                                   |
-| `double *x`                              | `p`                                                                                     | pointer to mutable numeric memory                                                                                           |
-| `void *userdata`                         | `p`                                                                                     | opaque pointer, interpret only if the API documents it                                                                      |
-| `SEXP x`                                 | `x`                                                                                     | R object passed to R API code                                                                                               |
-| `struct Rect *r`                         | `p` or `*<Rect>`                                                                        | use a typed pointer only when an aggregate type is registered                                                               |
-| `int (*cmp)(const void *, const void *)` | `p`                                                                                     | pass a [`ccallback()`](https://hongyuanjia.github.io/rdyncall/reference/callback.md) pointer with callback signature `pp)i` |
-| `void f(...)`                            | use [`dyncall_variadic()`](https://hongyuanjia.github.io/rdyncall/reference/dyncall.md) | fixed and vararg types are handled separately                                                                               |
+| C pattern | rdyncall pattern | What to check |
+|:---|:---|:---|
+| `double x` | `d` | scalar value, copied into C |
+| `const char *s` | `Z` | nul-terminated input string |
+| `char *buf` | `p` | output or mutable buffer, not an R string |
+| `double *x` | `p` | pointer to mutable numeric memory |
+| `void *userdata` | `p` | opaque pointer, interpret only if the API documents it |
+| `SEXP x` | `x` | R object passed to R API code |
+| `struct Rect *r` | `p` or `*<Rect>` | use a typed pointer only when an aggregate type is registered |
+| `int (*cmp)(const void *, const void *)` | `p` | pass a [`ccallback()`](https://hongyuanjia.github.io/rdyncall/reference/callback.md) pointer with callback signature `pp)i` |
+| `void f(...)` | use [`dyncall_variadic()`](https://hongyuanjia.github.io/rdyncall/reference/dyncall.md) | fixed and vararg types are handled separately |
 
 Do not use `Z` for every `char *`. It is right for nul-terminated
 strings. It is not enough for writable buffers, byte arrays, or strings
@@ -96,16 +96,16 @@ so its own call signature uses `p` at that argument position.
 The table below shows the same translation pattern for several APIs used
 in the articles and demos.
 
-| C declaration                                                                                   | rdyncall form                  | Notes                            |
-|:------------------------------------------------------------------------------------------------|:-------------------------------|:---------------------------------|
-| `int puts(const char *s);`                                                                      | `puts(Z)i`                     | string input and integer status  |
-| `double sqrt(double x);`                                                                        | `sqrt(d)d`                     | one `double` argument and return |
-| `size_t strlen(const char *s);`                                                                 | `strlen(Z)L`                   | `Z` passes a C string            |
-| `void R_rsort(double *x, int n);`                                                               | `R_rsort(pi)v`                 | pointer to mutable `double` data |
-| `double R_pow(double x, double y);`                                                             | `R_pow(dd)d`                   | two scalar arguments             |
-| `void qsort(void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *));` | `qsort(pLLp)v`                 | callback has signature `pp)i`    |
-| `int visit(Point p);`                                                                           | callback signature `<Point>)i` | `Point` is passed by value       |
-| `const char *SDL_GetPlatform(void);`                                                            | `SDL_GetPlatform()Z`           | no arguments, C string return    |
+| C declaration | rdyncall form | Notes |
+|:---|:---|:---|
+| `int puts(const char *s);` | `puts(Z)i` | string input and integer status |
+| `double sqrt(double x);` | `sqrt(d)d` | one `double` argument and return |
+| `size_t strlen(const char *s);` | `strlen(Z)L` | `Z` passes a C string |
+| `void R_rsort(double *x, int n);` | `R_rsort(pi)v` | pointer to mutable `double` data |
+| `double R_pow(double x, double y);` | `R_pow(dd)d` | two scalar arguments |
+| `void qsort(void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *));` | `qsort(pLLp)v` | callback has signature `pp)i` |
+| `int visit(Point p);` | callback signature `<Point>)i` | `Point` is passed by value |
+| `const char *SDL_GetPlatform(void);` | `SDL_GetPlatform()Z` | no arguments, C string return |
 
 The following example calls C’s `strlen`, declared as:
 

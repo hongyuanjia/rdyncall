@@ -120,6 +120,8 @@ holder\]
 
 Authors:
 
+- Hongyuan Jia <hongyuanjia@cqust.edu.cn> \[copyright holder\]
+
 - Daniel Adler <dadler@uni-goettingen.de> \[copyright holder\]
 
 Other contributors:

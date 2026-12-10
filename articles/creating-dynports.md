@@ -32,12 +32,12 @@ generation are development-time steps.
 Before running [porter](https://github.com/hongyuanjia/porter), decide
 these inputs for the library you want to bind:
 
-| Input                      | Purpose                                                                                                             | Example for SDL3           |
-|:---------------------------|:--------------------------------------------------------------------------------------------------------------------|:---------------------------|
-| Umbrella header            | Keeps the parsed API surface explicit                                                                               | `#include <SDL3/SDL.h>`    |
-| Include flags              | Lets the parser find library headers                                                                                | `-I/path/to/include`       |
-| Parse boundary             | Avoids accidentally binding unrelated dependency headers                                                            | `/path/to/include/SDL3`    |
-| DynPort package name       | Names the generated R package                                                                                       | `SDL3`                     |
+| Input | Purpose | Example for SDL3 |
+|:---|:---|:---|
+| Umbrella header | Keeps the parsed API surface explicit | `#include <SDL3/SDL.h>` |
+| Include flags | Lets the parser find library headers | `-I/path/to/include` |
+| Parse boundary | Avoids accidentally binding unrelated dependency headers | `/path/to/include/SDL3` |
+| DynPort package name | Names the generated R package | `SDL3` |
 | Runtime library candidates | Names that [`dynfind()`](https://hongyuanjia.github.io/rdyncall/reference/dynfind.md) can resolve on target systems | `SDL3`, `SDL3-0`, `SDL3-3` |
 
 Small umbrella headers usually make better DynPort files than asking the
@@ -138,13 +138,13 @@ does not open a window or start an event loop.
 
 ## What belongs where
 
-| Concern                                | Home                                                                       |
-|:---------------------------------------|:---------------------------------------------------------------------------|
-| Header parsing and metadata generation | [porter](https://github.com/hongyuanjia/porter)                            |
-| Reviewed DCF file                      | Your package or `inst/dynports/*.dynport`                                  |
-| Loading generated packages             | [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md) |
-| Real function calls                    | generated package wrappers                                                 |
-| GUI demos and event loops              | separate demos or articles                                                 |
+| Concern | Home |
+|:---|:---|
+| Header parsing and metadata generation | [porter](https://github.com/hongyuanjia/porter) |
+| Reviewed DCF file | Your package or `inst/dynports/*.dynport` |
+| Loading generated packages | [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md) |
+| Real function calls | generated package wrappers |
+| GUI demos and event loops | separate demos or articles |
 
 The rdyncall package intentionally keeps the bundled DynPort surface
 small. SDL3 is the maintained example. Additional libraries should be

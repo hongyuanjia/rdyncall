@@ -1,5 +1,23 @@
 # Changelog
 
+## rdyncall 0.10.3
+
+- Allow
+  [`dynport_load_into()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md)
+  to reuse a caller-owned library handle and expose generated wrapper
+  signatures for ABI introspection
+  ([\#77](https://github.com/hongyuanjia/rdyncall/issues/77)).
+
+- Contain errors, interrupts and marshalling failures throughout native
+  callback invocation, including nested callbacks and warnings promoted
+  to errors ([\#75](https://github.com/hongyuanjia/rdyncall/issues/75)).
+
+- Record callback failure diagnostics instead of signalling warnings
+  from foreign frames. Failed callbacks return an allocation-free zero
+  value; applications remain responsible for requesting an orderly stop
+  from their foreign library
+  ([\#75](https://github.com/hongyuanjia/rdyncall/issues/75)).
+
 ## rdyncall 0.10.2
 
 CRAN release: 2026-07-18

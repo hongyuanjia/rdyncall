@@ -77,13 +77,13 @@ small compiled renderer that still draws through the same raylib API.
 
 ## What these demos exercise
 
-| Demo                          | Native library           | rdyncall features                                                                                                                                   |
-|:------------------------------|:-------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------|
-| SDL3 Snake                    | SDL3 renderer and events | [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md), generated aggregate types, raw event buffer, keyboard state, event loop |
-| SDL3 audio                    | SDL3 audio and renderer  | aggregate pointers, raw audio buffers, native resource cleanup                                                                                      |
-| SDL3/OpenGL raster            | SDL3 and OpenGL          | shared-library discovery, OpenGL context setup, raster buffer upload, timed rendering                                                               |
-| raylib recursive tree         | raylib                   | aggregate by value, generated R geometry, drawing loop, downloaded native library                                                                   |
-| raylib Rtinycc recursive tree | raylib and Rtinycc       | native function pointers, aggregate by value, compiled renderer, drawing loop                                                                       |
+| Demo | Native library | rdyncall features |
+|:---|:---|:---|
+| SDL3 Snake | SDL3 renderer and events | [`dynport()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md), generated aggregate types, raw event buffer, keyboard state, event loop |
+| SDL3 audio | SDL3 audio and renderer | aggregate pointers, raw audio buffers, native resource cleanup |
+| SDL3/OpenGL raster | SDL3 and OpenGL | shared-library discovery, OpenGL context setup, raster buffer upload, timed rendering |
+| raylib recursive tree | raylib | aggregate by value, generated R geometry, drawing loop, downloaded native library |
+| raylib Rtinycc recursive tree | raylib and Rtinycc | native function pointers, aggregate by value, compiled renderer, drawing loop |
 
 Together, the demos show rdyncall operating at the boundary where R code
 owns the application logic while C libraries own windows, renderers,

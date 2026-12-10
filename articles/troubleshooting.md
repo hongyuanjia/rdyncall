@@ -62,12 +62,12 @@ dynfind_explain("SDL3")
 
 The common fixes are:
 
-| Installation source | Directory rdyncall checks                                                 |
-|:--------------------|:--------------------------------------------------------------------------|
-| Scoop               | `SCOOP/apps/<name>/current/bin` and related app directories               |
-| MSYS2               | `MINGW_PREFIX/bin`, `MSYSTEM_PREFIX/bin`, and common `C:/msys64` prefixes |
-| vcpkg               | `VCPKG_ROOT/installed/<triplet>/bin`                                      |
-| conda               | `CONDA_PREFIX/Library/bin` and `CONDA_PREFIX/bin`                         |
+| Installation source | Directory rdyncall checks |
+|:---|:---|
+| Scoop | `SCOOP/apps/<name>/current/bin` and related app directories |
+| MSYS2 | `MINGW_PREFIX/bin`, `MSYSTEM_PREFIX/bin`, and common `C:/msys64` prefixes |
+| vcpkg | `VCPKG_ROOT/installed/<triplet>/bin` |
+| conda | `CONDA_PREFIX/Library/bin` and `CONDA_PREFIX/bin` |
 
 For transitive DLL failures, put the dependency DLLs beside the primary
 DLL or add their directory to `PATH` before starting R. After changing
@@ -94,13 +94,13 @@ symbol name with platform tools such as `nm`, `otool`, `dumpbin`, or
 Wrong signatures are the most dangerous class of error. They can return
 nonsense, corrupt memory, or crash the R session.
 
-| Symptom                               | First place to check                                        |
-|:--------------------------------------|:------------------------------------------------------------|
-| Correct function, wrong numeric value | scalar type width or signedness                             |
-| Crash on return                       | return type or calling convention                           |
-| Crash after several arguments         | missing argument, wrong pointer type, or variadic promotion |
-| String is truncated or invalid        | `Z` used for data that is not a nul-terminated string       |
-| Vector changes unexpectedly           | a pointer argument lets C mutate R memory                   |
+| Symptom | First place to check |
+|:---|:---|
+| Correct function, wrong numeric value | scalar type width or signedness |
+| Crash on return | return type or calling convention |
+| Crash after several arguments | missing argument, wrong pointer type, or variadic promotion |
+| String is truncated or invalid | `Z` used for data that is not a nul-terminated string |
+| Vector changes unexpectedly | a pointer argument lets C mutate R memory |
 
 Keep the C prototype beside the R signature and test with the smallest
 input that exercises the binding.
@@ -147,12 +147,12 @@ platform-specific type sizes.
 
 Callback problems are usually lifetime or error-boundary problems.
 
-| Symptom                                    | Likely cause                                          |
-|:-------------------------------------------|:------------------------------------------------------|
-| Callback works once and then crashes later | the R callback object was garbage-collected           |
-| Callback is called after cleanup           | C still holds a pointer after R dropped state         |
-| Foreign event loop becomes unstable        | an R error crossed the callback boundary              |
-| Callback receives strange values           | callback signature does not match the C callback type |
+| Symptom | Likely cause |
+|:---|:---|
+| Callback works once and then crashes later | the R callback object was garbage-collected |
+| Callback is called after cleanup | C still holds a pointer after R dropped state |
+| Foreign event loop becomes unstable | an R error crossed the callback boundary |
+| Callback receives strange values | callback signature does not match the C callback type |
 
 Keep the
 [`ccallback()`](https://hongyuanjia.github.io/rdyncall/reference/callback.md)
@@ -169,7 +169,7 @@ returned report and the generated package name.
 
 ``` r
 dynport_lib()
-#> [1] "/home/runner/.cache/R/rdyncall/dynports/R-4.6.1"
+#> [1] "/home/runner/.cache/R/rdyncall/dynports/R-4.6.2"
 ```
 
 Common causes are a stale `.dynport` file, a library candidate that does

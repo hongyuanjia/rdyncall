@@ -41,13 +41,13 @@ Offsets are byte offsets starting at 0.
 Use the highest-level interface that still matches the C API you are
 binding.
 
-| Need                                                     | Use                                                                                                                                                                                                                                             |
-|:---------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Read or write a named aggregate field                    | `$` and `$<-` on a [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) object                                                                                                                                               |
-| Fill an output buffer or scalar field by byte offset     | [`pack()`](https://hongyuanjia.github.io/rdyncall/reference/packing.md)                                                                                                                                                                         |
-| Read a value from a pointer or raw buffer by byte offset | [`unpack()`](https://hongyuanjia.github.io/rdyncall/reference/packing.md)                                                                                                                                                                       |
-| Treat existing raw memory as a registered aggregate      | [`as.ctype()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md)                                                                                                                                                                      |
-| Pass an aggregate by value                               | [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) with a registered [`cstruct()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) or [`cunion()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) |
+| Need | Use |
+|:---|:---|
+| Read or write a named aggregate field | `$` and `$<-` on a [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) object |
+| Fill an output buffer or scalar field by byte offset | [`pack()`](https://hongyuanjia.github.io/rdyncall/reference/packing.md) |
+| Read a value from a pointer or raw buffer by byte offset | [`unpack()`](https://hongyuanjia.github.io/rdyncall/reference/packing.md) |
+| Treat existing raw memory as a registered aggregate | [`as.ctype()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) |
+| Pass an aggregate by value | [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) with a registered [`cstruct()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) or [`cunion()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) |
 
 ## Register a struct
 

@@ -16,10 +16,10 @@ without writing a compiled wrapper for every function.
 SDL3 binding package from DynPort metadata, open a real SDL3 window, or
 bind raylib drawing calls and drive a rotating 3D scene.
 
-| SDL3 generated binding package                                                                                   | raylib 3D rendering from R                                                                                      |
-|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| SDL3 generated binding package | raylib 3D rendering from R |
+|----|----|
 | ![Terminal recording of an SDL3 DynPort package opening a window from rdyncall](reference/figures/sdl3-demo.svg) | ![Terminal recording of a raylib 3D cube example driven through rdyncall](reference/figures/raylib-3d-demo.svg) |
-| ![Animated SDL3 window with moving text rendered through rdyncall](reference/figures/sdl3-demo.gif)              | ![Animated raylib 3D cube rendered through rdyncall](reference/figures/raylib-3d-demo.gif)                      |
+| ![Animated SDL3 window with moving text rendered through rdyncall](reference/figures/sdl3-demo.gif) | ![Animated raylib 3D cube rendered through rdyncall](reference/figures/raylib-3d-demo.gif) |
 
 ## Installation
 

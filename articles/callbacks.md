@@ -144,10 +144,10 @@ c(returned$x, returned$y)
 Callback lifetime depends on whether C calls the pointer during the
 current function call or stores it for later.
 
-| C API pattern      | Example                          | R-side lifetime rule                                                     |
-|:-------------------|:---------------------------------|:-------------------------------------------------------------------------|
-| Immediate callback | `qsort()`                        | keep the callback object alive until the call returns                    |
-| Stored callback    | GUI, audio, event, or async APIs | keep the callback object alive until the foreign registration is removed |
+| C API pattern | Example | R-side lifetime rule |
+|:---|:---|:---|
+| Immediate callback | `qsort()` | keep the callback object alive until the call returns |
+| Stored callback | GUI, audio, event, or async APIs | keep the callback object alive until the foreign registration is removed |
 
 `qsort()` is comparatively safe because it finishes before control
 returns to R. Event loops are riskier because C may call the pointer
@@ -180,18 +180,24 @@ R function errors.
 - The callback signature must match the exact C callback type.
 - Keep the callback object alive in R while foreign code may call it.
 - Do not let C call a callback after its R state has been cleaned up.
-- Avoid throwing errors through foreign event loops. Handle errors
-  inside the callback and return a C-level failure value when the API
-  supports one.
+- Avoid relying on R errors to unwind foreign event loops. Handle errors
+  inside the callback, request an orderly stop from the foreign library
+  when needed, and rethrow after returning to R.
 - For aggregate callback returns, return a raw-backed `struct` object of
-  the exact expected type and size. A mismatch disables the callback.
+  the exact expected type and size. A mismatch disables the callback
+  without emitting a warning from the foreign frame.
 - Aggregate callbacks require an implemented 64-bit x86 or ARM64
   dyncallback backend; unsupported platforms fail when the callback is
   created.
 
-When a callback does throw an R error, rdyncall disables that callback
-pointer for later invocations. The status helpers make that state
-inspectable:
+The entire conversion and evaluation boundary contains R errors,
+interrupts, warnings promoted to errors (`options(warn = 2)`), and
+marshalling failures, including across nested callbacks. When a failure
+occurs, rdyncall disables that callback pointer for later invocations,
+records failure diagnostics instead of signalling warnings from foreign
+frames, and returns an allocation-free zero value (or empty
+string/aggregate) to the foreign caller. The status helpers make that
+state inspectable:
 
 ``` r
 checked_callback <- ccallback("i)i", function(x) {
@@ -211,10 +217,10 @@ Create a new callback when you need to recover after an error. The
 status helpers are intentionally read-only and do not re-enable disabled
 callbacks.
 
-Use [`tryCatch()`](https://rdrr.io/r/base/conditions.html) inside
-callbacks that may run under foreign control. Store the R error
-somewhere inspectable, and return a value that the C API documents as a
-failure.
+Because a failed callback returns zero and lets foreign code continue,
+applications that must abort a foreign operation should still catch
+conditions inside `fun`, request an orderly stop from the foreign
+library, and rethrow once control returns to R:
 
 ``` r
 last_error <- NULL

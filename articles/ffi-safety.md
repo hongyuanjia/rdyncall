@@ -14,14 +14,14 @@ ownership.
 `rdyncall` is strongest when the binding is dynamic and the C API
 boundary is small, explicit, and easy to test.
 
-| Situation                                  | Good fit?  | Why                                     |
-|:-------------------------------------------|:-----------|:----------------------------------------|
-| Probe one scalar function                  | Yes        | simple signature, easy validation       |
-| Explore a library before writing a package | Yes        | no compiled wrapper needed              |
-| Generate wrappers from DynPort metadata    | Yes        | metadata can be regenerated             |
-| Bind a stable high-level package API       | Maybe      | `.Call` may be easier to test and debug |
-| Manage complex ownership or threads        | Usually no | compiled code can enforce invariants    |
-| Drive a GUI or event loop from callbacks   | Carefully  | lifetime and error boundaries matter    |
+| Situation | Good fit? | Why |
+|:---|:---|:---|
+| Probe one scalar function | Yes | simple signature, easy validation |
+| Explore a library before writing a package | Yes | no compiled wrapper needed |
+| Generate wrappers from DynPort metadata | Yes | metadata can be regenerated |
+| Bind a stable high-level package API | Maybe | `.Call` may be easier to test and debug |
+| Manage complex ownership or threads | Usually no | compiled code can enforce invariants |
+| Drive a GUI or event loop from callbacks | Carefully | lifetime and error boundaries matter |
 
 For long-lived package APIs, use rdyncall to prototype the boundary,
 then move critical paths into compiled code when the interface
@@ -31,14 +31,14 @@ stabilizes.
 
 Most serious problems fall into a few groups.
 
-| Risk                    | What causes it                                                  | Safer habit                                 |
-|:------------------------|:----------------------------------------------------------------|:--------------------------------------------|
-| Wrong signature         | type width, return type, calling convention, or vararg mismatch | keep the C prototype beside the R signature |
-| Invalid pointer         | reading borrowed memory after the owner frees it                | document ownership before reading           |
-| Bad layout              | struct packing, alignment, arrays, or bitfields differ          | inspect `size`, `align`, and field offsets  |
-| Dangling callback       | C stores a pointer after R drops the callback object            | keep an R owner object until unregister     |
-| Error across C boundary | callback throws under foreign control                           | catch errors inside the callback            |
-| Wrong deallocator       | freeing memory with the wrong library or allocator              | call the matching C destroy/free function   |
+| Risk | What causes it | Safer habit |
+|:---|:---|:---|
+| Wrong signature | type width, return type, calling convention, or vararg mismatch | keep the C prototype beside the R signature |
+| Invalid pointer | reading borrowed memory after the owner frees it | document ownership before reading |
+| Bad layout | struct packing, alignment, arrays, or bitfields differ | inspect `size`, `align`, and field offsets |
+| Dangling callback | C stores a pointer after R drops the callback object | keep an R owner object until unregister |
+| Error across C boundary | callback throws under foreign control | catch errors inside the callback |
+| Wrong deallocator | freeing memory with the wrong library or allocator | call the matching C destroy/free function |
 
 The absence of an R error does not prove a binding is correct. A wrong
 FFI call can corrupt state and fail later.

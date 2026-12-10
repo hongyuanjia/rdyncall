@@ -147,29 +147,29 @@ functions.
 The following table gives a list of valid type signatures for all
 supported C types.
 
-|                         |                      |                                                                                           |                   |
-|-------------------------|----------------------|-------------------------------------------------------------------------------------------|-------------------|
-| **Type Signature**      | **C type**           | **Valid R argument types**                                                                | **R returntype**  |
-| '`B`'                   | bool                 | raw,logical,integer,double                                                                | logical           |
-| '`c`'                   | char                 | raw,logical,integer,double                                                                | integer           |
-| '`C`'                   | unsigned char        | raw,logical,integer,double                                                                | integer           |
-| '`s`'                   | short                | raw,logical,integer,double                                                                | integer           |
-| '`S`'                   | unsigned short       | raw,logical,integer,double                                                                | integer           |
-| '`i`'                   | int                  | raw,logical,integer,double                                                                | integer           |
-| '`I`'                   | unsigned int         | raw,logical,integer,double                                                                | double            |
-| '`j`'                   | long                 | raw,logical,integer,double                                                                | double            |
-| '`J`'                   | unsigned long        | raw,logical,integer,double                                                                | double            |
-| '`l`'                   | long long            | raw,logical,integer,double                                                                | double            |
-| '`L`'                   | unsigned long long   | raw,logical,integer,double                                                                | double            |
-| '`f`'                   | float                | raw,logical,integer,double                                                                | double            |
-| '`d`'                   | double               | raw,logical,integer,double                                                                | double            |
-| '`p`'                   | C pointer            | any vector,externalptr,NULL                                                               | externalptr       |
-| '`Z`'                   | char\*               | character,NULL                                                                            | character or NULL |
-| '`x`'                   | SEXP                 | any                                                                                       | any               |
-| '`v`'                   | void                 | invalid                                                                                   | NULL              |
-| '`*`' ...               | C type\* (pointer)   | compatible vector,externalptr,NULL                                                        | externalptr       |
-| '`*<`' *typename* '`>`' | typename\* (pointer) | raw,externalptr                                                                           | externalptr       |
-| '`<`' *typename* '`>`'  | typename (by value)  | raw `struct` from [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) | raw `struct`      |
+|  |  |  |  |
+|----|----|----|----|
+| **Type Signature** | **C type** | **Valid R argument types** | **R returntype** |
+| '`B`' | bool | raw,logical,integer,double | logical |
+| '`c`' | char | raw,logical,integer,double | integer |
+| '`C`' | unsigned char | raw,logical,integer,double | integer |
+| '`s`' | short | raw,logical,integer,double | integer |
+| '`S`' | unsigned short | raw,logical,integer,double | integer |
+| '`i`' | int | raw,logical,integer,double | integer |
+| '`I`' | unsigned int | raw,logical,integer,double | double |
+| '`j`' | long | raw,logical,integer,double | double |
+| '`J`' | unsigned long | raw,logical,integer,double | double |
+| '`l`' | long long | raw,logical,integer,double | double |
+| '`L`' | unsigned long long | raw,logical,integer,double | double |
+| '`f`' | float | raw,logical,integer,double | double |
+| '`d`' | double | raw,logical,integer,double | double |
+| '`p`' | C pointer | any vector,externalptr,NULL | externalptr |
+| '`Z`' | char\* | character,NULL | character or NULL |
+| '`x`' | SEXP | any | any |
+| '`v`' | void | invalid | NULL |
+| '`*`' ... | C type\* (pointer) | compatible vector,externalptr,NULL | externalptr |
+| '`*<`' *typename* '`>`' | typename\* (pointer) | raw,externalptr | externalptr |
+| '`<`' *typename* '`>`' | typename (by value) | raw `struct` from [`cdata()`](https://hongyuanjia.github.io/rdyncall/reference/struct.md) | raw `struct` |
 
 Aggregate by-value signatures support `struct` and `union` type
 information registered with
@@ -226,14 +226,14 @@ returned value can be printed and accessed symbolically.
 Here are some examples of C function prototypes and corresponding call
 signatures:
 
-|                |                                      |                                       |
-|----------------|--------------------------------------|---------------------------------------|
-|                | **C Function Prototype**             | **Call Signature**                    |
-| `double`       | `sqrt(double);`                      | `"d)d"`                               |
-| `double`       | `dnorm(double,double,double,int);`   | `"dddi)d"`                            |
-| `void`         | `R_isort(int*,int);`                 | `"pi)v"` or `"*ii)v"`                 |
-| `void`         | `revsort(double*,int*,int);`         | `"ppi)v"` or `"*d*ii)v"`              |
-| `int`          | `SDL_PollEvents(SDL_Event *);`       | `"p)i"` or `"*<SDL_Event>)i"`         |
+|  |  |  |
+|----|----|----|
+|  | **C Function Prototype** | **Call Signature** |
+| `double` | `sqrt(double);` | `"d)d"` |
+| `double` | `dnorm(double,double,double,int);` | `"dddi)d"` |
+| `void` | `R_isort(int*,int);` | `"pi)v"` or `"*ii)v"` |
+| `void` | `revsort(double*,int*,int);` | `"ppi)v"` or `"*d*ii)v"` |
+| `int` | `SDL_PollEvents(SDL_Event *);` | `"p)i"` or `"*<SDL_Event>)i"` |
 | `SDL_Surface*` | `SDL_SetVideoMode(int,int,int,int);` | `"iiii)p"` or `"iiii)*<SDL_Surface>"` |
 
 ## Calling Convention
