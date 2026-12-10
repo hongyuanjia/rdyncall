@@ -95,6 +95,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Hongyuan Jia \email{hongyuanjia@cqust.edu.cn} [copyright holder]
   \item Daniel Adler \email{dadler@uni-goettingen.de} [copyright holder]
 }
 

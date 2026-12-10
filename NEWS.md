@@ -1,7 +1,7 @@
-# rdyncall (development)
+# rdyncall 0.10.3
 
 - Allow `dynport_load_into()` to reuse a caller-owned library handle and expose
-  generated wrapper signatures for ABI introspection (#76).
+  generated wrapper signatures for ABI introspection (#77).
 
 - Contain errors, interrupts and marshalling failures throughout native callback
   invocation, including nested callbacks and warnings promoted to errors (#75).

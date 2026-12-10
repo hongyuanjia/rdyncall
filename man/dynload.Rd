@@ -91,7 +91,7 @@ Dynamic linkers usually hold an internal link count, such that a library can
 be opened multiple times via \code{dynload()} - with a balanced number of calls to
 \code{dynunload()} that decreases the link count to unload the library again.
 
-Similar functionality is available via \code{\link[base:dynload]{base::dyn.load()}} and
+Similar functionality is available via \code{\link[base:dyn.load]{base::dyn.load()}} and
 \code{\link[base:getNativeSymbolInfo]{base::getNativeSymbolInfo()}},
 except that path names are filtered and no automatic unloading of libraries
 is supported.
@@ -219,7 +219,7 @@ Solaris), Mach-O (Mac OS X) and Portable Executable (Win32/64)).
 
 \seealso{
 This facility is used by \code{\link[=dynfind]{dynfind()}} and \code{\link[=dynbind]{dynbind()}}.
-Similar functionality is available from \code{\link[base:dynload]{base::dyn.load()}} and
+Similar functionality is available from \code{\link[base:dyn.load]{base::dyn.load()}} and
 \code{\link[base:getNativeSymbolInfo]{base::getNativeSymbolInfo()}}.
 }
 \keyword{interface}
