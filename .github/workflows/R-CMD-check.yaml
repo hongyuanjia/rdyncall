@@ -70,6 +70,38 @@ jobs:
           args: 'c("--no-manual")'
           build_args: '"--no-manual"'
 
+      - name: Verify tinytest under read-only installed library
+        if: ${{ matrix.config.id == 'ubuntu-release' }}
+        run: |
+          set -euo pipefail
+          ro_lib="${RUNNER_TEMP}/rdyncall-ro-lib"
+          mkdir -p "${ro_lib}"
+          trap 'chmod -R u+w "${ro_lib}" 2>/dev/null || true' EXIT
+          R CMD INSTALL --preclean --no-multiarch --library="${ro_lib}" .
+          chmod -R a-w "${ro_lib}/rdyncall"
+          Rscript --vanilla -e '.libPaths(c(Sys.getenv("RO_LIB"), .libPaths())); res <- tinytest::test_package("rdyncall"); stopifnot(all(as.logical(res)))'
+        env:
+          RO_LIB: ${{ runner.temp }}/rdyncall-ro-lib
+
+      - name: Verify roxygen2 generated files are in sync
+        if: ${{ matrix.config.id == 'ubuntu-release' }}
+        run: |
+          set -euo pipefail
+          Rscript -e '
+            desc <- read.dcf("DESCRIPTION")
+            expected <- if ("Config/roxygen2/version" %in% colnames(desc)) desc[1, "Config/roxygen2/version"] else NULL
+            if (!requireNamespace("roxygen2", quietly = TRUE)) {
+              install.packages("roxygen2")
+            }
+            actual <- as.character(packageVersion("roxygen2"))
+            if (!is.null(expected) && !identical(actual, expected)) {
+              message(sprintf("Skipping roxygen2 sync check: installed %s != DESCRIPTION %s", actual, expected))
+              quit(status = 0)
+            }
+            roxygen2::roxygenise()
+          '
+          git diff --exit-code -- NAMESPACE man/
+
       # Enable tmate debugging of manually-triggered workflows if the input option was provided
       - name: Setup tmate session
         uses: mxschmitt/action-tmate@v3

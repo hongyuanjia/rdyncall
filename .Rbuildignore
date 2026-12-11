@@ -18,7 +18,9 @@
 ^tools/\.cache$
 ^tools/legacy-vignettes($|/)
 ^inst/tinytest/.*\.(o|so|dll|dylib|a)$
+^src/.*\.(o|so|dll|dylib)$
 ^src/dyncall/dyncall/libdyncall_s\.a$
 ^src/dyncall/dyncallback/libdyncallback_s\.a$
 ^src/dyncall/dynload/libdynload_s\.a$
 ^CRAN-SUBMISSION$
+^AGENTS\.md$
