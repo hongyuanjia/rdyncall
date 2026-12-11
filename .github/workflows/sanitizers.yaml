@@ -1,11 +1,27 @@
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'NEWS.md'
+      - 'README.md'
+      - 'README.Rmd'
+      - 'LICENSE'
+      - 'LICENSE.md'
   pull_request:
     branches: [main, master]
+    paths-ignore:
+      - 'NEWS.md'
+      - 'README.md'
+      - 'README.Rmd'
+      - 'LICENSE'
+      - 'LICENSE.md'
   workflow_dispatch:
 
 name: Sanitizers
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: read-all
 
