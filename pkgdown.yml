@@ -12,7 +12,7 @@ articles:
   articles/signatures: signatures.html
   articles/structs-unions-memory: structs-unions-memory.html
   articles/troubleshooting: troubleshooting.html
-last_built: 2026-12-11T01:18Z
+last_built: 2026-12-11T12:50Z
 urls:
   reference: https://hongyuanjia.github.io/rdyncall/reference
   article: https://hongyuanjia.github.io/rdyncall/articles

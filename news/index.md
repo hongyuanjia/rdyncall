@@ -4,6 +4,8 @@
 
 ## rdyncall 0.10.3
 
+CRAN release: 2026-12-10
+
 - Allow
   [`dynport_load_into()`](https://hongyuanjia.github.io/rdyncall/reference/dynport.md)
   to reuse a caller-owned library handle and expose generated wrapper

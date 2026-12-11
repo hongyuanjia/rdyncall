@@ -58,7 +58,7 @@
 <h2 class="pkg-version" data-toc-text="development version" id="rdyncall-development-version">rdyncall (development version)<a class="anchor" aria-label="anchor" href="#rdyncall-development-version"></a></h2>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.10.3" id="rdyncall-0103">rdyncall 0.10.3<a class="anchor" aria-label="anchor" href="#rdyncall-0103"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.10.3" id="rdyncall-0103">rdyncall 0.10.3<a class="anchor" aria-label="anchor" href="#rdyncall-0103"></a></h2><p class="text-muted">CRAN release: 2026-12-10</p>
 <ul><li><p>Allow <code><a href="../reference/dynport.html">dynport_load_into()</a></code> to reuse a caller-owned library handle and expose generated wrapper signatures for ABI introspection (<a href="https://github.com/hongyuanjia/rdyncall/issues/77" class="external-link">#77</a>).</p></li>
 <li><p>Contain errors, interrupts and marshalling failures throughout native callback invocation, including nested callbacks and warnings promoted to errors (<a href="https://github.com/hongyuanjia/rdyncall/issues/75" class="external-link">#75</a>).</p></li>
 <li><p>Record callback failure diagnostics instead of signalling warnings from foreign frames. Failed callbacks return an allocation-free zero value; applications remain responsible for requesting an orderly stop from their foreign library (<a href="https://github.com/hongyuanjia/rdyncall/issues/75" class="external-link">#75</a>).</p></li>
